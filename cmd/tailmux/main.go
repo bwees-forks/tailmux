@@ -58,7 +58,7 @@ usage:
   tailmux cli [-profile tailnet|'*'] <tailscale args>
                                run any tailscale command against one
                                tailnet, or each in turn
-  tailmux service install      run tailmux as a system service (Linux, Windows; needs root/admin)
+  tailmux service install      run tailmux as a system service (needs root/admin)
   tailmux service uninstall|status
   tailmux repair               re-apply routes and DNS, flush the DNS cache
   tailmux update [-check]      install the latest release (or just check)
@@ -315,12 +315,14 @@ func up(ctx context.Context, cfg *mux.Config, cfgPath string, verbose bool) erro
 	// binary we were started as changes, shut down cleanly and re-exec.
 	restart := make(chan struct{})
 	invoked := update.InvokedPath()
+	method := update.MethodNone
 	if exe, err := filepath.EvalSymlinks(invoked); err == nil {
+		method, _ = update.Detect(exe)
 		if err := update.CleanupOldKegs(exe, func(f string, a ...any) { log.Printf("update: "+f, a...) }); err != nil {
 			log.Printf("update: %v", err)
 		}
 	}
-	if cfg.Updates.CheckEnabled() {
+	if cfg.Updates.CheckEnabled() && method != update.MethodApp {
 		um := update.NewManager(version, cfg.Updates.AutoEnabled() && selfUpdate != "off")
 		m.UpdateStatus = func() any { return um.Status() }
 		m.TriggerUpdate = func() error {
