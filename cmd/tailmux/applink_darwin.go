@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-// Homebrew builds TailmuxBar.app into the formula's prefix, where Finder,
+// Homebrew builds tailmux.app into the formula's prefix, where Finder,
 // Spotlight and Launchpad never look, and a formula can't install into
 // /Applications itself (its post-install step is sandboxed to the
 // prefix). A symlink there isn't enough either: Spotlight and Launchpad
@@ -19,7 +19,7 @@ import (
 // it whenever it starts on a new version, which is after every upgrade.
 
 const (
-	appName     = "TailmuxBar.app"
+	appName     = "tailmux.app"
 	appBundleID = "com.github.growlyx.tailmux.bar"
 )
 
@@ -31,7 +31,7 @@ var (
 	appLockWait     = 10 * time.Second
 )
 
-// bundledApp is the TailmuxBar.app installed next to this binary
+// bundledApp is the tailmux.app installed next to this binary
 // (Homebrew's prefix), or "".
 func bundledApp() string {
 	exe, err := os.Executable()
@@ -139,7 +139,7 @@ func syncApplicationsApp(create bool) (string, bool, error) {
 }
 
 // homebrewLink reports whether target, a symlink's destination, is this
-// Homebrew install's app: <prefix>/opt/tailmux/TailmuxBar.app, or one in
+// Homebrew install's app: <prefix>/opt/tailmux/tailmux.app, or one in
 // <prefix>/Cellar/tailmux/<version>. src is the app in the running keg.
 func homebrewLink(target, src string) bool {
 	formula := filepath.Dir(filepath.Dir(src)) // <prefix>/Cellar/tailmux

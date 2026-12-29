@@ -7,15 +7,19 @@ final class Service: ObservableObject {
     @Published var starting = false
     @Published var error: String?
 
-    /// `sudo brew services` left its daemon behind; install replaces it.
-    var homebrewInstalled: Bool {
-        ["sh.brew.tailmux", "homebrew.mxcl.tailmux"].contains {
-            FileManager.default.fileExists(atPath: "/Library/LaunchDaemons/\($0).plist")
+    private let tailmux = Bundle.main.url(forAuxiliaryExecutable: "tailmux")?.path
+
+    /// The daemon belongs to Homebrew or to an app at another path, which
+    /// may be gone; install replaces it.
+    var foreignDaemon: Bool {
+        ["sh.brew.tailmux", "homebrew.mxcl.tailmux", "com.github.growlyx.tailmux"].contains {
+            let plist = NSDictionary(contentsOfFile: "/Library/LaunchDaemons/\($0).plist")
+            return plist != nil && (plist?["ProgramArguments"] as? [String])?.first != tailmux
         }
     }
 
     func install() {
-        guard let tailmux = Bundle.main.url(forAuxiliaryExecutable: "tailmux")?.path else { return }
+        guard let tailmux else { return }
         starting = true
         error = nil
         let p = Process()

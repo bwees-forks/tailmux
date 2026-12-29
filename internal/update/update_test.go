@@ -54,7 +54,7 @@ func TestDetect(t *testing.T) {
 	if m, brew := Detect(exe); m != MethodBrew || brew != filepath.Join(prefix, "bin", "brew") {
 		t.Errorf("brew: %v %q", m, brew)
 	}
-	if m, _ := Detect("/Applications/TailmuxBar.app/Contents/MacOS/tailmux"); m != MethodApp {
+	if m, _ := Detect("/Applications/tailmux.app/Contents/MacOS/tailmux"); m != MethodApp {
 		t.Errorf("app bundle: %v", m)
 	}
 	if m, _ := Detect("/usr/local/bin/tailmux"); m != MethodBinary {

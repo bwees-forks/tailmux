@@ -21,7 +21,7 @@ To point the real binary, the menu bar app or `tailmux setup` at it:
 TAILMUX_LAB=/tmp/lab.json go test ./internal/mux -run TestLab -timeout 0 &
 go run ./cmd/tailmux up -config /tmp/lab.json
 curl --socks5-hostname 127.0.0.1:21055 'http://web.bravo/?bytes=5000000' >/dev/null
-TAILMUX_API=http://127.0.0.1:21056 macos/build/TailmuxBar.app/Contents/MacOS/TailmuxBar
+TAILMUX_API=http://127.0.0.1:21056 macos/build/tailmux.app/Contents/MacOS/TailmuxBar
 ```
 
 ## What CI checks

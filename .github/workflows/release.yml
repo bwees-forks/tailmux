@@ -39,12 +39,12 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
-      - name: build and attach TailmuxBar.app
+      - name: build and attach tailmux.app
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           macos/build-app.sh "$PWD/dist" "$GITHUB_REF_NAME"
-          ditto -c -k --keepParent dist/TailmuxBar.app "TailmuxBar_${GITHUB_REF_NAME#v}_macos.zip"
+          ditto -c -k --keepParent dist/tailmux.app "TailmuxBar_${GITHUB_REF_NAME#v}_macos.zip"
           gh release upload "$GITHUB_REF_NAME" "TailmuxBar_${GITHUB_REF_NAME#v}_macos.zip" --clobber
 
   # The Windows and Linux desktop app (.deb, .rpm and AppImage on Linux),

@@ -17,7 +17,7 @@ struct PanelView: View {
             if let u = store.status?.update, u.available || u.state == "installing" || u.state == "failed" {
                 UpdateBanner(info: u, store: store)
             }
-            if store.offline != nil || service.homebrewInstalled {
+            if store.offline != nil || service.foreignDaemon {
                 StartView(service: service, offline: store.offline != nil)
             }
             if store.offline == nil {
@@ -483,7 +483,7 @@ struct StartView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text(offline ? "tailmux isn't running" : "Homebrew still runs tailmux")
+                Text(offline ? "tailmux isn't running" : "Another copy runs tailmux")
                     .font(.system(size: 12, weight: .medium))
                 Spacer()
                 StartButton(service: service, label: offline ? "Start tailmux" : "Replace")

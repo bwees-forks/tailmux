@@ -28,8 +28,8 @@ jobs:
         run: macos/build-app.sh "$PWD/dist" "${GITHUB_REF_NAME#mac-v}"
       - name: Check the service
         run: |
-          ditto dist/TailmuxBar.app /Applications/TailmuxBar.app
-          tailmux=/Applications/TailmuxBar.app/Contents/MacOS/tailmux
+          ditto dist/tailmux.app /Applications/tailmux.app
+          tailmux=/Applications/tailmux.app/Contents/MacOS/tailmux
           sudo "$tailmux" service install
           for _ in $(seq 60); do
             curl -sf http://127.0.0.1:1056/status > status.json && grep -q '"interface"' status.json && break

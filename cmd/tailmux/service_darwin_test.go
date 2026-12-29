@@ -9,7 +9,7 @@ import (
 
 func TestLaunchDaemonIsValidPlist(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "tailmux.plist")
-	plist := launchDaemon("/Applications/TailmuxBar.app/Contents/MacOS/tailmux", "/etc/config.json", "/var/state")
+	plist := launchDaemon("/Applications/tailmux.app/Contents/MacOS/tailmux", "/etc/config.json", "/var/state")
 	if err := os.WriteFile(path, []byte(plist), 0o600); err != nil {
 		t.Fatal(err)
 	}

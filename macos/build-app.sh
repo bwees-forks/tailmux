@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds TailmuxBar.app: the menu bar app with the tailmux daemon and CLI inside.
+# Builds tailmux.app: the menu bar app with the tailmux daemon and CLI inside.
 # usage: macos/build-app.sh [out-dir] [version]
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
@@ -11,7 +11,7 @@ cd "$here/TailmuxBar"
 swift build -c release --disable-sandbox
 products=$(swift build -c release --disable-sandbox --show-bin-path)
 
-app="$out/TailmuxBar.app"
+app="$out/tailmux.app"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$app/Contents/Frameworks"
 cp "$products/TailmuxBar" "$app/Contents/MacOS/TailmuxBar"
@@ -24,7 +24,7 @@ cat > "$app/Contents/Info.plist" <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>TailmuxBar</string>
+  <key>CFBundleName</key><string>tailmux</string>
   <key>CFBundleDisplayName</key><string>tailmux</string>
   <key>CFBundleIdentifier</key><string>com.github.growlyx.tailmux.bar</string>
   <key>CFBundleExecutable</key><string>TailmuxBar</string>

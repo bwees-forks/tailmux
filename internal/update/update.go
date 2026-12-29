@@ -101,7 +101,7 @@ type Method string
 const (
 	MethodBrew   Method = "homebrew"
 	MethodBinary Method = "binary"
-	MethodApp    Method = "app" // inside TailmuxBar.app, which updates itself as a whole
+	MethodApp    Method = "app" // inside tailmux.app, which updates itself as a whole
 	MethodNone   Method = "unsupported"
 )
 
@@ -134,7 +134,7 @@ func Install(ctx context.Context, rel *Release, exe string, logf func(string, ..
 	case MethodBinary:
 		return installBinary(ctx, rel, exe, logf)
 	case MethodApp:
-		return errors.New("TailmuxBar.app updates tailmux: open its settings and choose Check now")
+		return errors.New("tailmux.app updates tailmux: open its settings and choose Check now")
 	default:
 		return errors.New("this copy can't update itself (a dev build, or installed by a package manager: update it there)")
 	}

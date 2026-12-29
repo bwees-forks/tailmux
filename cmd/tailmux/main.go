@@ -190,7 +190,7 @@ func linkApp() {
 	}
 }
 
-// openBar launches TailmuxBar.app: the copy in /Applications, which it
+// openBar launches tailmux.app: the copy in /Applications, which it
 // creates or refreshes, else the one installed next to this binary
 // (Homebrew puts it in the formula prefix).
 func openBar() error {
@@ -200,16 +200,16 @@ func openBar() error {
 	var cands []string
 	if exe, err := os.Executable(); err == nil {
 		if exe, err = filepath.EvalSymlinks(exe); err == nil {
-			cands = append(cands, filepath.Join(filepath.Dir(exe), "..", "TailmuxBar.app"))
+			cands = append(cands, filepath.Join(filepath.Dir(exe), "..", "tailmux.app"))
 		}
 	}
-	cands = append(cands, "/Applications/TailmuxBar.app")
+	cands = append(cands, "/Applications/tailmux.app")
 	for _, c := range cands {
 		if _, err := os.Stat(c); err == nil {
 			return exec.Command("open", c).Run()
 		}
 	}
-	return fmt.Errorf("TailmuxBar.app not found (looked in %s); build it with macos/build-app.sh", strings.Join(cands, ", "))
+	return fmt.Errorf("tailmux.app not found (looked in %s); build it with macos/build-app.sh", strings.Join(cands, ", "))
 }
 
 // configPath picks $TAILMUX_CONFIG, then the path baked in at build time

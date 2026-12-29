@@ -386,12 +386,12 @@ jobs:
           for n in alpha bravo charlie; do curl -sf --retry 10 --retry-all-errors --socks5-hostname 127.0.0.1:21055 "http://web.$n/?bytes=2000000" > /dev/null; done
       - name: render panel
         run: |
-          out=$(TAILMUX_API=http://127.0.0.1:21056 dist/TailmuxBar.app/Contents/MacOS/TailmuxBar --snapshot panel.png --wait 3)
+          out=$(TAILMUX_API=http://127.0.0.1:21056 dist/tailmux.app/Contents/MacOS/TailmuxBar --snapshot panel.png --wait 3)
           echo "$out"
           echo "$out" | grep -q "3 tailnets, offline: no"
-          TAILMUX_API=http://127.0.0.1:21056 dist/TailmuxBar.app/Contents/MacOS/TailmuxBar --snapshot panel-dark.png --dark
+          TAILMUX_API=http://127.0.0.1:21056 dist/tailmux.app/Contents/MacOS/TailmuxBar --snapshot panel-dark.png --dark
           for page in overview tailnets devices settings logs; do
-            TAILMUX_API=http://127.0.0.1:21056 dist/TailmuxBar.app/Contents/MacOS/TailmuxBar --snapshot "window-$page.png" --page "$page" --dark
+            TAILMUX_API=http://127.0.0.1:21056 dist/tailmux.app/Contents/MacOS/TailmuxBar --snapshot "window-$page.png" --page "$page" --dark
           done
       - uses: actions/upload-artifact@v7
         if: always()

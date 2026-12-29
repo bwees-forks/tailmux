@@ -4,6 +4,6 @@ package main
 
 // The menu bar app is macOS only.
 
-const appName = "TailmuxBar.app"
+const appName = "tailmux.app"
 
 func syncApplicationsApp(bool) (string, bool, error) { return "", false, nil }
