@@ -1,0 +1,60 @@
+name: Mac release
+
+# To release a new upstream version vX.Y.Z:
+#   git rebase vX.Y.Z unified-mac-app && git push -f origin unified-mac-app
+#   git tag mac-vX.Y.Z && git push origin mac-vX.Y.Z
+# For another build of the same version, tag mac-vX.Y.Z.1.
+on:
+  push:
+    tags: ["mac-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  dmg:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Build app
+        run: macos/build-app.sh "$PWD/dist" "${GITHUB_REF_NAME#mac-v}"
+      - name: Check the service
+        run: |
+          ditto dist/TailmuxBar.app /Applications/TailmuxBar.app
+          tailmux=/Applications/TailmuxBar.app/Contents/MacOS/tailmux
+          sudo "$tailmux" service install
+          for _ in $(seq 60); do
+            curl -sf http://127.0.0.1:1056/status > status.json && grep -q '"interface"' status.json && break
+            sleep 1
+          done
+          grep -q '"interface"' status.json || { cat /Library/Logs/tailmux.log; exit 1; }
+          sudo "$tailmux" service install
+          sudo "$tailmux" service uninstall
+          ! curl -sf --max-time 3 http://127.0.0.1:1056/status || exit 1
+      - name: Build DMG
+        run: |
+          mkdir release
+          ln -s /Applications dist/Applications
+          hdiutil create -volname tailmux -srcfolder dist -format UDZO release/Tailmux.dmg
+      - name: Sign the update feed
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          printf '%s' "$SPARKLE_PRIVATE_KEY" | macos/TailmuxBar/.build/artifacts/sparkle/Sparkle/bin/generate_appcast \
+            --ed-key-file - \
+            --download-url-prefix "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/" \
+            release
+          grep -q sparkle:edSignature release/appcast.xml
+      - name: Publish
+        run: |
+          gh release create "$GITHUB_REF_NAME" release/Tailmux.dmg release/appcast.xml --verify-tag \
+            --title "tailmux ${GITHUB_REF_NAME#mac-v}" \
+            --notes "Built from https://github.com/GrowlyX/tailmux/releases"
